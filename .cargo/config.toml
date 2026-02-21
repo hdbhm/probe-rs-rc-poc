@@ -1,0 +1,33 @@
+[target.riscv32imc-unknown-none-elf]
+runner = [
+    "probe-rs",
+    "run",
+    "--chip",
+    "esp32c3",
+    "--protocol",
+    "jtag",
+    "--no-location",
+]
+
+
+[build]
+rustflags = [
+    "-C",
+    "link-arg=-Tlinkall.x",
+    "-C",
+    "link-arg=-Tdefmt.x",
+    "-C",
+    "force-frame-pointers",
+]
+target = "riscv32imc-unknown-none-elf"
+
+[env]
+DEFMT_LOG = "info"
+DEFMT_RTT_BUFFER_SIZE = "4096"
+RUST_LOG = "info"
+
+[profile.release]
+opt-level = 's'
+debug = true
+lto = "fat"
+codegen-units = 1

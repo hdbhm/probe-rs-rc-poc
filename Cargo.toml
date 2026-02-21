@@ -1,0 +1,35 @@
+[package]
+name = "probe-rs-rtt-bug"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+defmt = { version = "1" }
+defmt-rtt = { version = "1" }
+
+rand_core = { version = "0.6.4", default-features = false }
+ed25519-dalek = { version = "2", default-features = false, features = [
+    "rand_core",
+    "fast",
+    "zeroize",
+] }
+
+embassy-executor = { version = "0.9.0" }
+embassy-sync = { version = "0.7" }
+embassy-time = { version = "0.5" }
+
+embedded-can = { version = "0.4.1" }
+
+esp-backtrace = { version = "0.18.1", features = [
+    "defmt",
+    "panic-handler",
+    "esp32c3",
+    "halt-cores",
+] }
+esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c3"] }
+esp-hal = { version = "1.0.0", features = ["defmt", "esp32c3", "unstable"] }
+esp-rtos = { version = "0.2.0", features = ["esp32c3", "embassy", "defmt"] }
+
+sha2 = { version = "0.10.8", default-features = false }
+
+static_cell = { version = "2" }
